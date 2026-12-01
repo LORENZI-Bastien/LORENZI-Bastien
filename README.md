@@ -33,19 +33,19 @@
 
 ### 🏠 Mon homelab
 
-Un homelab sobre en énergie, accessible uniquement par VPN, **sans aucun port ouvert sur la box** : tous les services tournent en conteneurs sur un Raspberry Pi 5 allumé 24 h/24. La tour de récupération qui les hébergeait au départ (avec une IA locale sur GPU) est en retrait depuis le 9 novembre 2026 et sera vendue.
+Un homelab sobre en énergie, accessible uniquement par VPN, **sans aucun port ouvert sur la box** : tous les services tournent en conteneurs sur un Raspberry Pi 5 allumé 24 h/24. La tour de récupération qui les hébergeait au départ (avec une IA locale sur GPU) sert désormais de stockage et de sauvegarde : éteinte par défaut, le Pi la réveille par Wake-on-LAN.
 
 | Machine | Rôle | Services |
 |---|---|---|
 | Raspberry Pi 5 (8 Go, SSD NVMe) · Raspberry Pi OS, Docker | Serveur unique, 24 h/24 | Vaultwarden, Radicale (CalDAV), Immich, AdGuard Home (DNS du réseau, DoH), n8n, Uptime Kuma, Home Assistant, Homepage, point politique quotidien |
-| Tour (Ryzen 5 1600, 16 Go, GTX 1660 Super) · Windows 10, WSL2, Docker | En retrait | Services arrêtés, garde les disques de données en attendant leur déplacement |
+| Tour (Ryzen 5 1600, 16 Go, disques 2 To « Stockage » et 1 To « Sauvegarde ») · Windows 10 | Stockage et sauvegarde, éteinte par défaut | Aucun service : Docker, WSL et l’IA locale désinstallés ; réveillée par le Pi (Wake-on-LAN) |
 
 - 🗳️ **Projets maison** : un récap du matin sur Discord, à 7 h 45. Le [point politique quotidien](https://github.com/LORENZI-Bastien/portfolio/tree/main/outils/point-politique), un service Python sans dépendance sur le Pi, lit les données ouvertes de l’Assemblée nationale, du Sénat et de vie-publique et publie un résumé neutre des votes pensé pour le téléphone (10 tests unitaires) ; le point actu donne les 10 infos du jour, rédigées par une tâche d’IA planifiée et postées en cartes par webhook
 - 🔐 **Accès** : Tailscale (WireGuard) avec MagicDNS, `tailscale serve` comme reverse proxy et certificats Let’s Encrypt
 - 🧱 **Sécurité** : ports des conteneurs liés à la machine locale, pare-feu hôte, SSH par clé, mises à jour automatiques, secrets hors du code, inscriptions fermées sur le gestionnaire de mots de passe
-- 💾 **Continuité** : sauvegardes versionnées (rsync + dumps des bases) plutôt qu’un RAID, migrations vérifiées par SHA256. Point faible actuel : le premier disque de sauvegarde a lâché, pas encore de sauvegarde automatique valide
-- 🚧 **En cours** : disque de 2 To en USB sur le Pi et première sauvegarde complète vérifiée, puis sauvegarde nocturne ; double authentification du gestionnaire de mots de passe
-- 🗺️ **Prévu** : boîtier 4 baies USB sur le Pi après Noël pour y remettre Jellyfin et Navidrome, vente de la tour, ACL Tailscale, labo Kubernetes (k3s)
+- 💾 **Continuité** : sauvegardes versionnées (rsync + dumps des bases) plutôt qu’un RAID, copies vérifiées par SHA256, disque « Sauvegarde » miroir du disque « Stockage ». Point faible actuel : la sauvegarde nocturne des données du Pi n’est pas encore en place
+- 🚧 **En cours** : sauvegarde nocturne automatique (le Pi réveille la tour, qui récupère ses données par SSH avec rclone puis s’éteint) ; double authentification du gestionnaire de mots de passe
+- 🗺️ **Prévu** : boîtier 4 baies USB sur le Pi après Noël pour y remettre Jellyfin et Navidrome, ACL Tailscale, labo Kubernetes (k3s)
 
 ### 📂 Mes projets de BUT (SAÉ)
 
