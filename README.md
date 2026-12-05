@@ -37,14 +37,14 @@ Un homelab sobre en énergie, accessible uniquement par VPN, **sans aucun port o
 
 | Machine | Rôle | Services |
 |---|---|---|
-| Raspberry Pi 5 (8 Go, SSD NVMe) · Raspberry Pi OS, Docker | Serveur unique, 24 h/24 | Vaultwarden, Radicale (CalDAV), Immich, AdGuard Home (DNS du réseau, DoH), n8n, Uptime Kuma, Home Assistant, Homepage, point politique quotidien |
+| Raspberry Pi 5 (8 Go, SSD NVMe) · Raspberry Pi OS, Docker | Serveur unique, 24 h/24 | Vaultwarden, Radicale (CalDAV), Immich, AdGuard Home (DNS du réseau, DoH vers Quad9 et Cloudflare), n8n, Uptime Kuma (10 sondes HTTP, DNS et ping), Home Assistant, Homepage, point politique quotidien |
 | Tour (Ryzen 5 1600, 16 Go, disques 2 To « Stockage » et 1 To « Sauvegarde ») · Windows 10 | Stockage et sauvegarde, éteinte par défaut | Aucun service : Docker, WSL et l’IA locale désinstallés ; réveillée par le Pi (Wake-on-LAN) |
 
-- 🗳️ **Projets maison** : un récap du matin sur Discord, à 7 h 45. Le [point politique quotidien](https://github.com/LORENZI-Bastien/portfolio/tree/main/outils/point-politique), un service Python sans dépendance sur le Pi, lit les données ouvertes de l’Assemblée nationale, du Sénat et de vie-publique et publie un résumé neutre des votes pensé pour le téléphone (10 tests unitaires) ; le point actu donne les 10 infos du jour, rédigées par une tâche d’IA planifiée et postées en cartes par webhook
+- 🗳️ **Projets maison** : un récap du matin sur Discord, trois messages entre 7 h 45 et 8 h. Le [point politique quotidien](https://github.com/LORENZI-Bastien/portfolio/tree/main/outils/point-politique), un service Python sans dépendance sur le Pi, lit les données ouvertes de l’Assemblée nationale, du Sénat et de vie-publique et publie un résumé neutre des votes pensé pour le téléphone (10 tests unitaires) ; le point actu donne les 10 infos du jour, rédigées par une tâche d’IA planifiée et postées en cartes par webhook ; le résumé des mails, où n8n lit Gmail en lecture seule (OAuth limité à `gmail.readonly`) et poste l’expéditeur et l’objet des mails non lus
 - 🔐 **Accès** : Tailscale (WireGuard) avec MagicDNS, `tailscale serve` comme reverse proxy et certificats Let’s Encrypt
-- 🧱 **Sécurité** : ports des conteneurs liés à la machine locale, pare-feu hôte, SSH par clé, mises à jour automatiques, secrets hors du code, inscriptions fermées sur le gestionnaire de mots de passe
+- 🧱 **Sécurité** : ports des conteneurs liés à la machine locale, pare-feu hôte, SSH par clé, mises à jour automatiques, secrets hors du code, gestionnaire de mots de passe avec inscriptions fermées et double authentification, webhooks changés sans coupure
 - 💾 **Continuité** : sauvegardes versionnées (rsync + dumps des bases) plutôt qu’un RAID, copies vérifiées par SHA256, disque « Sauvegarde » miroir du disque « Stockage ». Point faible actuel : la sauvegarde nocturne des données du Pi n’est pas encore en place
-- 🚧 **En cours** : sauvegarde nocturne automatique (le Pi réveille la tour, qui récupère ses données par SSH avec rclone puis s’éteint) ; double authentification du gestionnaire de mots de passe
+- 🚧 **En cours** : sauvegarde nocturne automatique (le Pi réveille la tour, qui récupère ses données par SSH avec rclone puis s’éteint)
 - 🗺️ **Prévu** : boîtier 4 baies USB sur le Pi après Noël pour y remettre Jellyfin et Navidrome, ACL Tailscale, labo Kubernetes (k3s)
 
 ### 📂 Mes projets de BUT (SAÉ)
